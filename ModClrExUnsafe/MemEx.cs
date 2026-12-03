@@ -803,6 +803,10 @@ namespace Mod.LowLevel
                 }
             }
         }
+        public static ref byte AddByteOffset(this ref byte addr, int offset)
+        {
+            return ref AddByteOffset(ref addr, new IntPtr(offset));
+        }
         public static ref T AddOffset<T>(ref T addr, int offset)
         {
             long realOffset = offset;

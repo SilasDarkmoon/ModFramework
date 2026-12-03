@@ -17,6 +17,10 @@
       <HintPath>..\ModClrExUnsafe\ByRefUtils.dll</HintPath>
       <Private>True</Private>
     </Reference>
+    <Reference Include="ByRefUtils.TrackingRef">
+      <HintPath>..\ModClrExUnsafe\ByRefUtils.TrackingRef.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
   </ItemGroup>
 
 </Project>

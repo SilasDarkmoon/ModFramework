@@ -55,7 +55,7 @@ namespace Mod.Lua
                     RawRef.Of(attachaddr).GetRef<LuaUserData>() = lobj;
                     l.newtable();
                     l.pushlstringn(lua.Consts.SKEY_GC.CString);
-                    l.pushcfunction(LuaExporter.LuaFuncCommonGC);
+                    l.pushcfunction(LuaExporter.LuaFuncAutoDisposeGC);
                     l.rawset(-3);
                     l.setmetatable(-2);
                     l.rawset(-3);

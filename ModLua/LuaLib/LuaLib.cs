@@ -364,7 +364,7 @@ namespace Mod.Lua
             return result;
         }
         /// <summary><c>[-0, +0, -]</c> Returns the boolean truth value at idx (lua_toboolean).</summary>
-        public static int toboolean(this State L, int idx) => LuaImport.lua_toboolean(Ptr(L), idx);
+        public static bool toboolean(this State L, int idx) => LuaImport.lua_toboolean(Ptr(L), idx) != 0;
         /// <summary><c>[-0, +0, m]</c> Converts the value at idx to a C string; returns null for non-convertible values (lua_tolstring).</summary>
         /// <remarks>WARNING (manual): if the value is a number, the actual stack slot is CHANGED
         /// to a string (in-place conversion) - this also confuses lua_next when applied to keys
@@ -707,7 +707,7 @@ namespace Mod.Lua
         /// <param name="n">Number of upvalues to pop from the stack.</param>
         public static void pushcclosure(this State L, CFunction fn, int n) => LuaImport.lua_pushcclosure(Ptr(L), Keep(fn), n);
         /// <summary><c>[-0, +1, -]</c> Pushes a boolean with the given truth value (lua_pushboolean).</summary>
-        public static void pushboolean(this State L, int b) => LuaImport.lua_pushboolean(Ptr(L), b);
+        public static void pushboolean(this State L, bool b) => LuaImport.lua_pushboolean(Ptr(L), b ? 1 : 0);
         /// <summary><c>[-0, +1, -]</c> Pushes a light userdata with the given pointer (lua_pushlightuserdata).</summary>
         /// <param name="p">A C <c>void*</c> payload: Lua stores it as an opaque value and never
         /// dereferences it - only equality comparisons and topointer retrieval. Put any native
@@ -777,7 +777,7 @@ namespace Mod.Lua
         /// (freed when the userdata is collected; pair with a __gc metamethod for native sub-resources).</returns>
         public static IntPtr newuserdatauv(this State L, int sz, int nuvalue) => sz < 0 ? IntPtr.Zero : newuserdatauv(L, new UIntPtr((uint)sz), nuvalue);
         /// <summary><c>[-0, +(0|1), -]</c> Pushes the metatable of the value at objindex if it has one (lua_getmetatable).</summary>
-        public static int getmetatable(this State L, int objindex) => LuaImport.lua_getmetatable(Ptr(L), objindex);
+        public static bool getmetatable(this State L, int objindex) => LuaImport.lua_getmetatable(Ptr(L), objindex) != 0;
         /// <summary><c>[-0, +1, -]</c> Pushes the n-th user value of the userdata at idx (lua_getiuservalue).</summary>
         public static int getiuservalue(this State L, int idx, int n) => LuaImport.lua_getiuservalue(Ptr(L), idx, n);
 
